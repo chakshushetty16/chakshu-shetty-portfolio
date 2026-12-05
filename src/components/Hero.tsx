@@ -70,19 +70,13 @@ export function Hero() {
           </div>
         </div>
 
-        <Tile className="portrait rv" ariaLabelledBy="portrait-caption">
+        <Tile className="portrait" ariaLabelledBy="portrait-caption">
           <div className="portrait__frame">
             <img
               src="/images/portrait.jpg"
-              alt="Chakshu Shetty smiling in a grey blazer"
+              alt="Chakshu Shetty smiling in a charcoal grey suit"
               className="portrait__img"
               loading="eager"
-            />
-            <img
-              src="/images/candid.jpg"
-              alt="Chakshu Shetty candid editorial portrait"
-              className="portrait__img portrait__img--alt"
-              loading="lazy"
             />
           </div>
           <div className="portrait__cap">

@@ -323,7 +323,7 @@
   }
   .portrait__frame {
     position: relative;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 3 / 4;
     border-radius: calc(var(--r-l) - .4rem);
     overflow: hidden;
     border: 1px solid var(--line);
@@ -333,20 +333,11 @@
     inline-size: 100%;
     block-size: 100%;
     object-fit: cover;
-    object-position: 50% 10%;
-    transition: opacity 450ms var(--ease), transform 650ms var(--ease);
-  }
-  .portrait__img--alt {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-  }
-  .portrait:hover .portrait__img--alt,
-  .portrait__frame[data-alt="true"] .portrait__img--alt {
-    opacity: 1;
+    object-position: 50% 12%;
+    transition: transform 650ms var(--ease);
   }
   .portrait:hover .portrait__img {
-    transform: scale(1.025);
+    transform: scale(1.02);
   }
   .portrait__cap {
     display: flex;
