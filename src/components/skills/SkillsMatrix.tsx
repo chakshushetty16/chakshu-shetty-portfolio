@@ -1,86 +1,107 @@
-import { CheckCircle2, Info } from 'lucide-react';
+import { CheckCircle2, Cpu, Users } from 'lucide-react';
 import { useState } from 'react';
-import { VERIFIED_SKILL_CATEGORIES } from '../../data/portfolioData';
+import { SKILL_GROUPS_DUAL } from '../../data/portfolioData';
 import { Badge } from '../shared/Badge';
+import { HorizontalRail } from '../shared/HorizontalRail';
 
 export function SkillsMatrix() {
-  const [activeId, setActiveId] = useState<string>('all');
+  const [filter, setFilter] = useState<'all' | 'tech' | 'non-tech'>('all');
 
-  const categories =
-    activeId === 'all'
-      ? VERIFIED_SKILL_CATEGORIES
-      : VERIFIED_SKILL_CATEGORIES.filter((cat) => cat.id === activeId);
+  const activeGroups =
+    filter === 'all'
+      ? SKILL_GROUPS_DUAL
+      : SKILL_GROUPS_DUAL.filter((g) => g.id === filter);
 
   return (
     <div>
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
-          onClick={() => setActiveId('all')}
-          className={`rounded-xl px-3.5 py-2 font-mono text-xs font-medium transition-colors ${
-            activeId === 'all'
-              ? 'bg-cyan-400 font-bold text-slate-950'
-              : 'border border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-700'
+          onClick={() => setFilter('all')}
+          className={`rounded-full px-4 py-2 font-mono text-xs font-semibold transition-colors ${
+            filter === 'all'
+              ? 'bg-slate-950 text-white'
+              : 'border border-slate-300 bg-white/85 text-slate-700 hover:border-blue-600'
           }`}
         >
-          All Verified Categories
+          All Skills ({SKILL_GROUPS_DUAL.reduce((acc, g) => acc + g.skills.length, 0)})
         </button>
-
-        {VERIFIED_SKILL_CATEGORIES.map((cat) => (
-          <button
-            key={cat.id}
-            type="button"
-            onClick={() => setActiveId(cat.id)}
-            className={`rounded-xl px-3.5 py-2 font-mono text-xs font-medium transition-colors ${
-              activeId === cat.id
-                ? 'bg-cyan-400 font-bold text-slate-950'
-                : 'border border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-700'
-            }`}
-          >
-            {cat.title}
-          </button>
-        ))}
+        <button
+          type="button"
+          onClick={() => setFilter('tech')}
+          className={`rounded-full px-4 py-2 font-mono text-xs font-semibold transition-colors ${
+            filter === 'tech'
+              ? 'bg-blue-700 text-white'
+              : 'border border-slate-300 bg-white/85 text-slate-700 hover:border-blue-600'
+          }`}
+        >
+          Tech Skills ({SKILL_GROUPS_DUAL[0].skills.length})
+        </button>
+        <button
+          type="button"
+          onClick={() => setFilter('non-tech')}
+          className={`rounded-full px-4 py-2 font-mono text-xs font-semibold transition-colors ${
+            filter === 'non-tech'
+              ? 'bg-violet-700 text-white'
+              : 'border border-slate-300 bg-white/85 text-slate-700 hover:border-violet-600'
+          }`}
+        >
+          Non-Tech Skills ({SKILL_GROUPS_DUAL[1].skills.length})
+        </button>
       </div>
 
-      <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {categories.map((cat) => (
-          <div
-            key={cat.id}
-            className="glass-panel flex flex-col justify-between rounded-2xl p-6 transition-colors hover:border-cyan-500/30"
-          >
-            <div>
-              <div className="flex items-start justify-between gap-2">
-                <h3 className="font-display text-lg font-bold text-white">{cat.title}</h3>
-                <Badge variant={cat.skills.length > 0 ? 'cyan' : 'amber'}>
-                  {cat.skills.length > 0 ? `${cat.skills.length} Verified` : 'None Claimed'}
+      <div className="mt-8 space-y-10">
+        {activeGroups.map((group) => {
+          const isTech = group.id === 'tech';
+          return (
+            <div key={group.id} className="warm-card-elevated rounded-3xl p-6 sm:p-8">
+              <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+                <div className="flex items-center gap-3">
+                  <div
+                    className={`flex h-10 w-10 items-center justify-center rounded-xl ${
+                      isTech ? 'bg-blue-100 text-blue-700' : 'bg-violet-100 text-violet-700'
+                    }`}
+                  >
+                    {isTech ? <Cpu className="h-5 w-5" /> : <Users className="h-5 w-5" />}
+                  </div>
+                  <div>
+                    <h3 className="font-display text-xl font-bold text-slate-950">{group.title}</h3>
+                    <p className="text-xs text-slate-600">{group.subtitle}</p>
+                  </div>
+                </div>
+                <Badge variant={isTech ? 'cobalt' : 'violet'}>
+                  {group.skills.length} Verified
                 </Badge>
               </div>
-              <p className="mt-1 font-mono text-[11px] text-slate-400">{cat.provenance}</p>
 
-              {cat.skills.length > 0 ? (
-                <ul className="mt-5 space-y-2.5">
-                  {cat.skills.map((skill) => (
-                    <li
-                      key={`${cat.id}-${skill.name}`}
-                      className="flex items-center justify-between gap-3 rounded-xl border border-slate-800/80 bg-[#060913]/70 px-3.5 py-2.5"
+              <div className="mt-6">
+                <HorizontalRail
+                  ariaLabel={group.title}
+                  hintText={`Horizontal scroll · ${group.title}`}
+                >
+                  {group.skills.map((skill) => (
+                    <div
+                      key={`${group.id}-${skill.name}`}
+                      className="flex min-w-[13.5rem] shrink-0 snap-start flex-col justify-between rounded-2xl border border-slate-200/90 bg-white/95 p-4 shadow-2xs transition-all hover:-translate-y-0.5 hover:border-blue-400"
                     >
-                      <span className="inline-flex items-center gap-2 text-sm font-medium text-slate-100">
-                        <CheckCircle2 className="h-4 w-4 text-cyan-400" />
+                      <div className="flex items-center justify-between gap-2">
+                        <CheckCircle2
+                          className={`h-4 w-4 ${isTech ? 'text-blue-600' : 'text-violet-600'}`}
+                        />
+                        <span className="font-mono text-[10px] text-slate-500">
+                          {skill.evidence}
+                        </span>
+                      </div>
+                      <p className="mt-4 font-display text-lg font-bold text-slate-900">
                         {skill.name}
-                      </span>
-                      <span className="font-mono text-[10px] text-slate-400">{skill.evidence}</span>
-                    </li>
+                      </p>
+                    </div>
                   ))}
-                </ul>
-              ) : (
-                <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-amber-500/20 bg-amber-500/5 p-3.5 text-xs leading-relaxed text-amber-200/90">
-                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
-                  <span>{cat.emptyNote}</span>
-                </div>
-              )}
+                </HorizontalRail>
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

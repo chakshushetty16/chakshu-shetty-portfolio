@@ -2,15 +2,16 @@ import type { ReactNode } from 'react';
 
 interface BadgeProps {
   children: ReactNode;
-  variant?: 'default' | 'cyan' | 'violet' | 'amber' | 'light';
+  variant?: 'default' | 'cobalt' | 'violet' | 'amber' | 'emerald' | 'dark';
 }
 
 const VARIANT_CLASSES: Record<NonNullable<BadgeProps['variant']>, string> = {
-  default: 'border-slate-700/80 bg-slate-900/80 text-slate-300',
-  cyan: 'border-cyan-500/30 bg-cyan-500/10 text-cyan-300',
-  violet: 'border-violet-500/30 bg-violet-500/10 text-violet-300',
-  amber: 'border-amber-500/30 bg-amber-500/10 text-amber-300',
-  light: 'border-slate-200 bg-white text-slate-700',
+  default: 'border-slate-300/90 bg-white/90 text-slate-700',
+  cobalt: 'border-blue-200 bg-blue-50 text-blue-800',
+  violet: 'border-violet-200 bg-violet-50 text-violet-800',
+  amber: 'border-amber-200 bg-amber-50 text-amber-800',
+  emerald: 'border-emerald-200 bg-emerald-50 text-emerald-800',
+  dark: 'border-slate-700 bg-slate-900 text-slate-100',
 };
 
 export function Badge({ children, variant = 'default' }: BadgeProps) {

@@ -3,6 +3,7 @@ import { Download, Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { PROFILE } from '../../data/portfolioData';
+import { Magnetic } from '../animations/Magnetic';
 
 const NAV_ITEMS = [
   { label: 'Home', to: '/' },
@@ -30,8 +31,8 @@ export function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
         scrolled
-          ? 'border-b border-slate-800/80 bg-[#060913]/85 backdrop-blur-xl'
-          : 'border-b border-transparent bg-[#060913]/35 backdrop-blur-sm'
+          ? 'border-b border-slate-200/80 bg-[#faf8f5]/85 backdrop-blur-xl'
+          : 'border-b border-transparent bg-[#faf8f5]/45 backdrop-blur-sm'
       }`}
     >
       <nav
@@ -40,9 +41,9 @@ export function Navbar() {
       >
         <Link
           to="/"
-          className="group inline-flex items-center gap-2.5 text-sm font-bold tracking-tight text-white"
+          className="group inline-flex items-center gap-2.5 text-sm font-bold tracking-tight text-slate-950"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-400/30 bg-gradient-to-br from-blue-600/30 to-violet-600/30 font-mono text-xs font-bold text-cyan-300 transition-transform duration-200 group-hover:scale-105">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-950 font-mono text-xs font-bold text-white transition-transform duration-200 group-hover:scale-105">
             {PROFILE.initials}
           </span>
           <span>{PROFILE.name}</span>
@@ -56,7 +57,7 @@ export function Navbar() {
               end={item.to === '/'}
               className={({ isActive }) =>
                 `relative rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
-                  isActive ? 'text-white' : 'text-slate-400 hover:text-slate-100'
+                  isActive ? 'text-slate-950' : 'text-slate-600 hover:text-slate-950'
                 }`
               }
             >
@@ -67,7 +68,7 @@ export function Navbar() {
                     <motion.span
                       layoutId="nav-active-pill"
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                      className="absolute inset-0 -z-10 rounded-lg border border-cyan-400/25 bg-cyan-400/10"
+                      className="absolute inset-0 -z-10 rounded-lg border border-blue-200 bg-blue-50/90"
                     />
                   ) : null}
                 </>
@@ -77,21 +78,25 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-2.5">
-          <a
-            href={PROFILE.resumePath}
-            download="Chakshu_Shetty_Resume.pdf"
-            className="hidden items-center gap-2 rounded-xl border border-cyan-400/35 bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-2 text-xs font-semibold text-white shadow-lg shadow-blue-950/50 transition-all hover:brightness-110 sm:inline-flex"
-          >
-            <Download className="h-3.5 w-3.5" />
-            <span>Resume PDF</span>
-          </a>
+          <Magnetic strength={0.22}>
+            <a
+              href={PROFILE.resumePath}
+              download="Chakshu_Shetty_Resume.pdf"
+              className="hidden items-center gap-2 rounded-xl bg-slate-950 px-4 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-blue-700 sm:inline-flex"
+            >
+              <Download className="h-3.5 w-3.5" />
+              <span>Resume PDF</span>
+            </a>
+          </Magnetic>
 
           <button
             type="button"
-            onClick={() => setOpenForPath((prev) => (prev === location.pathname ? null : location.pathname))}
+            onClick={() =>
+              setOpenForPath((prev) => (prev === location.pathname ? null : location.pathname))
+            }
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800 bg-slate-900/80 text-slate-200 transition-colors hover:border-slate-700 lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-300 bg-white/85 text-slate-800 transition-colors hover:border-slate-400 lg:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -105,7 +110,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22 }}
-            className="overflow-hidden border-t border-slate-800/80 bg-[#060913]/95 backdrop-blur-xl lg:hidden"
+            className="overflow-hidden border-t border-slate-200 bg-[#faf8f5]/95 backdrop-blur-xl lg:hidden"
           >
             <div className="flex flex-col gap-1 px-4 py-4">
               {NAV_ITEMS.map((item) => (
@@ -116,8 +121,8 @@ export function Navbar() {
                   className={({ isActive }) =>
                     `rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
                       isActive
-                        ? 'border border-cyan-400/25 bg-cyan-400/10 text-cyan-200'
-                        : 'text-slate-300 hover:bg-slate-900 hover:text-white'
+                        ? 'border border-blue-200 bg-blue-50 text-blue-900'
+                        : 'text-slate-700 hover:bg-slate-100'
                     }`
                   }
                 >
@@ -127,7 +132,7 @@ export function Navbar() {
               <a
                 href={PROFILE.resumePath}
                 download="Chakshu_Shetty_Resume.pdf"
-                className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-2.5 text-sm font-semibold text-white"
+                className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-slate-950 px-4 py-2.5 text-sm font-semibold text-white"
               >
                 <Download className="h-4 w-4" />
                 <span>Download Resume PDF</span>

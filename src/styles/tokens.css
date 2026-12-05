@@ -5,60 +5,85 @@
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --color-midnight: #060913;
-  --color-navy-surface: #0b1120;
-  --color-navy-elevated: #11192e;
-  --color-electric: #3b82f6;
-  --color-cyan-glow: #22d3ee;
-  --color-violet-glow: #8b5cf6;
-  --color-magenta-glow: #ec4899;
-  --color-amber-warm: #f59e0b;
+  --color-warm-ivory: #faf8f5;
+  --color-warm-sand: #f3efe8;
+  --color-pearl: #ffffff;
+  --color-midnight: #0a1024;
+  --color-cobalt: #2563eb;
+  --color-ultraviolet: #6d28d9;
+  --color-cyan-accent: #0891b2;
+  --color-magenta-accent: #db2777;
 }
 
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   html {
     font-family: var(--font-sans);
-    background-color: #060913;
-    color: #e2e8f0;
+    background-color: #faf8f5;
+    color: #0f172a;
     scroll-padding-top: 5.5rem;
   }
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
+    color: #0f172a;
   }
 }
 
-/* Subtle architectural grid and glass surface tokens */
-.bg-grid-pattern {
+/* Warm architectural surfaces & subtle editorial grid */
+.bg-warm-grid {
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  background-size: 52px 52px;
 }
 
-.glass-panel {
-  background: linear-gradient(155deg, rgba(17, 25, 46, 0.78), rgba(11, 17, 32, 0.92));
-  border: 1px solid rgba(148, 163, 184, 0.14);
+.warm-card {
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(15, 23, 42, 0.09);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.04) inset,
-    0 24px 48px -24px rgba(2, 6, 23, 0.85);
-  backdrop-filter: blur(16px);
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 18px 40px -24px rgba(15, 23, 42, 0.14);
+  backdrop-filter: blur(14px);
 }
 
-.contrast-light-panel {
-  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
-  color: #0f172a;
+.warm-card-elevated {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.95), rgba(245, 241, 234, 0.9));
+  border: 1px solid rgba(37, 99, 235, 0.14);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 24px 48px -26px rgba(30, 41, 59, 0.16);
+  backdrop-filter: blur(18px);
 }
 
-.text-gradient-agency {
-  background: linear-gradient(110deg, #f8fafc 10%, #22d3ee 48%, #8b5cf6 82%, #ec4899 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.dark-focal-card {
+  background: linear-gradient(150deg, #0b1124 0%, #111a36 100%);
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  color: #f8fafc;
+  box-shadow: 0 28px 56px -28px rgba(10, 16, 36, 0.45);
+}
+
+/* Subtle custom horizontal scrollbar */
+.h-scroll-rail {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(37, 99, 235, 0.35) transparent;
+}
+
+.h-scroll-rail::-webkit-scrollbar {
+  height: 6px;
+}
+
+.h-scroll-rail::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.05);
+  border-radius: 999px;
+}
+
+.h-scroll-rail::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #2563eb, #6d28d9);
+  border-radius: 999px;
 }
 
 @media (prefers-reduced-motion: reduce) {

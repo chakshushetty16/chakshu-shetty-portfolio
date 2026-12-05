@@ -78,13 +78,14 @@ export interface AchievementItem {
   summary: string;
 }
 
-export interface VerifiedSkillCategory {
-  id: string;
+export interface SkillEntry {
+  name: string;
+  evidence: 'Resume' | 'BUGSage Project' | 'Campus 2.0 Case Study';
+}
+
+export interface SkillGroupDual {
+  id: 'tech' | 'non-tech';
   title: string;
-  provenance: string;
-  skills: {
-    name: string;
-    evidence: 'Resume' | 'BUGSage Project' | 'Campus 2.0 Case Study';
-  }[];
-  emptyNote?: string;
+  subtitle: string;
+  skills: SkillEntry[];
 }

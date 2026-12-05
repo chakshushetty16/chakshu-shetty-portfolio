@@ -19,8 +19,8 @@ export function TiltCard({ children, className = '' }: TiltCardProps) {
     setGlowPos({ x: `${Math.round(px * 100)}%`, y: `${Math.round(py * 100)}%` });
 
     if (reducedMotion) return;
-    const rotateY = (px - 0.5) * 8;
-    const rotateX = (0.5 - py) * 8;
+    const rotateY = (px - 0.5) * 6;
+    const rotateX = (0.5 - py) * 6;
     setTransform(`perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`);
   };
 
@@ -36,13 +36,13 @@ export function TiltCard({ children, className = '' }: TiltCardProps) {
         transform,
         transition: 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)',
       }}
-      className={`group relative overflow-hidden rounded-2xl border border-slate-800/80 bg-[#0b1120]/90 shadow-xl ${className}`}
+      className={`warm-card group relative overflow-hidden rounded-3xl ${className}`}
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
-          background: `radial-gradient(380px circle at ${glowPos.x} ${glowPos.y}, rgba(34, 211, 238, 0.14), transparent 65%)`,
+          background: `radial-gradient(360px circle at ${glowPos.x} ${glowPos.y}, rgba(37, 99, 235, 0.08), transparent 65%)`,
         }}
       />
       <div className="relative z-10 h-full">{children}</div>

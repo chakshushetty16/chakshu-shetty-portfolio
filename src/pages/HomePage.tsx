@@ -1,12 +1,14 @@
 import { ArrowRight, Award, Briefcase, Compass, GraduationCap, Layers, Trophy } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Magnetic } from '../components/animations/Magnetic';
 import { ScrollReveal } from '../components/animations/ScrollReveal';
 import { ContactSection } from '../components/contact/ContactSection';
 import { HeroSection } from '../components/hero/HeroSection';
 import { ProjectCard } from '../components/projects/ProjectCard';
 import { ProjectPreviewModal } from '../components/projects/ProjectPreviewModal';
 import { Badge } from '../components/shared/Badge';
+import { HorizontalRail } from '../components/shared/HorizontalRail';
 import { SectionHeader } from '../components/shared/SectionHeader';
 import { SkillsMatrix } from '../components/skills/SkillsMatrix';
 import {
@@ -26,50 +28,58 @@ export function HomePage() {
     <>
       <HeroSection />
 
-      {/* Light-Contrast Editorial Introduction Band */}
-      <section className="contrast-light-panel py-20 sm:py-24">
+      {/* Introduction & Focus Pillars (Horizontal Rail) */}
+      <section className="border-t border-slate-200/80 bg-[#f3efe8]/65 py-20 backdrop-blur-xs sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
-            <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-              <div className="lg:col-span-5">
-                <SectionHeader
-                  light
-                  eyebrow="Introduction"
-                  title="Engineering rigor meets product strategy."
-                  description="Bridging AI & Machine Learning fundamentals with user discovery, workflow automation, and cross-functional execution."
-                />
+            <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+              <SectionHeader
+                eyebrow="Introduction"
+                title="Engineering rigor meets product strategy."
+                description="Bridging AI & Machine Learning fundamentals with user discovery, workflow automation, and cross-functional execution."
+              />
+              <Magnetic>
                 <Link
                   to="/about"
-                  className="mt-6 inline-flex items-center gap-2 rounded-xl bg-slate-950 px-5 py-3 text-xs font-bold text-white transition-transform hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2 self-start rounded-full bg-slate-950 px-5 py-3 text-xs font-bold text-white transition-colors hover:bg-blue-700"
                 >
                   <span>Read Full Profile</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
-              </div>
+              </Magnetic>
+            </div>
 
-              <div className="grid gap-4 sm:grid-cols-3 lg:col-span-7 lg:grid-cols-1">
-                {PROFILE.careerDirections.map((pillar) => (
+            <div className="mt-10">
+              <HorizontalRail ariaLabel="Focus Pillars" hintText="Horizontal scroll · Core pillars">
+                {PROFILE.careerDirections.map((pillar, index) => (
                   <div
                     key={pillar.title}
-                    className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"
+                    className="warm-card-elevated flex min-w-[19rem] max-w-[24rem] shrink-0 snap-start flex-col justify-between rounded-3xl p-6 sm:min-w-[23rem]"
                   >
-                    <div className="flex items-center gap-2.5">
-                      <Compass className="h-4 w-4 text-blue-600" />
-                      <h3 className="font-display text-lg font-bold text-slate-950">{pillar.title}</h3>
+                    <div>
+                      <span className="font-mono text-xs font-semibold text-blue-700">
+                        0{index + 1}
+                      </span>
+                      <div className="mt-3 flex items-center gap-2.5">
+                        <Compass className="h-5 w-5 text-blue-700" />
+                        <h3 className="font-display text-xl font-bold text-slate-950">
+                          {pillar.title}
+                        </h3>
+                      </div>
+                      <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                        {pillar.description}
+                      </p>
                     </div>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                      {pillar.description}
-                    </p>
                   </div>
                 ))}
-              </div>
+              </HorizontalRail>
             </div>
           </ScrollReveal>
         </div>
       </section>
 
       {/* Featured Projects & Campus 2.0 Spotlight */}
-      <section className="bg-grid-pattern border-t border-slate-800/80 py-20 sm:py-28">
+      <section className="bg-warm-grid border-t border-slate-200/80 bg-[#faf8f5]/55 py-20 backdrop-blur-xs sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
             <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
@@ -80,25 +90,27 @@ export function HomePage() {
               />
               <Link
                 to="/projects"
-                className="inline-flex items-center gap-2 self-start rounded-xl border border-slate-700 bg-slate-900/80 px-4 py-2.5 text-xs font-semibold text-slate-200 transition-colors hover:border-cyan-400/50 hover:text-white"
+                className="inline-flex items-center gap-2 self-start rounded-full border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-800 transition-colors hover:border-blue-600 hover:text-blue-700"
               >
                 <span>All Projects &amp; Filters</span>
-                <ArrowRight className="h-4 w-4 text-cyan-400" />
+                <ArrowRight className="h-4 w-4 text-blue-700" />
               </Link>
             </div>
           </ScrollReveal>
 
-          {/* Prominent Campus 2.0 Callout Banner */}
+          {/* Dark Focal Bento Card for Contrast */}
           <ScrollReveal className="mt-10">
-            <div className="glass-panel relative overflow-hidden rounded-3xl border border-cyan-500/25 p-6 sm:p-8 lg:p-10">
+            <div className="dark-focal-card relative overflow-hidden rounded-3xl p-6 sm:p-8 lg:p-10">
               <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
                 <div className="lg:col-span-8">
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <Badge variant="cyan">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/35 bg-cyan-400/15 px-3 py-1 font-mono text-xs font-medium text-cyan-200">
                       <Layers className="h-3.5 w-3.5" />
                       <span>Featured Case Study</span>
-                    </Badge>
-                    <Badge variant="amber">3rd Place · 500+ Applicants · PRODCON MANIT Bhopal</Badge>
+                    </span>
+                    <span className="inline-flex items-center rounded-full border border-amber-400/35 bg-amber-400/15 px-3 py-1 font-mono text-xs font-medium text-amber-200">
+                      3rd Place · 500+ Applicants · PRODCON MANIT Bhopal
+                    </span>
                   </div>
                   <h3 className="mt-4 font-display text-2xl font-extrabold text-white sm:text-3xl">
                     Campus 2.0 — Intent-Based Campus Collaboration Platform
@@ -108,42 +120,48 @@ export function HomePage() {
                   </p>
                 </div>
                 <div className="flex lg:col-span-4 lg:justify-end">
-                  <Link
-                    to="/projects/campus-2-prodcon"
-                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-500 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/20 transition-transform hover:-translate-y-0.5"
-                  >
-                    <span>Read Full Case Study</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
+                  <Magnetic>
+                    <Link
+                      to="/projects/campus-2-prodcon"
+                      className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-bold text-slate-950 shadow-lg transition-colors hover:bg-cyan-100"
+                    >
+                      <span>Read Full Case Study</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </Magnetic>
                 </div>
               </div>
             </div>
           </ScrollReveal>
 
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            {PROJECTS.map((project) => (
-              <ProjectCard key={project.id} project={project} onPreview={setPreviewProject} />
-            ))}
+          <div className="mt-10">
+            <HorizontalRail ariaLabel="Featured Projects" hintText="Horizontal scroll · Projects">
+              {PROJECTS.map((project) => (
+                <div key={project.id} className="min-w-[20rem] max-w-[36rem] flex-1 shrink-0 snap-start sm:min-w-[28rem]">
+                  <ProjectCard project={project} onPreview={setPreviewProject} />
+                </div>
+              ))}
+            </HorizontalRail>
           </div>
         </div>
       </section>
 
-      {/* Verified Technical & Product Expertise */}
-      <section className="border-t border-slate-800/80 bg-[#080d1b] py-20 sm:py-28">
+      {/* Skills: Strictly Tech vs. Non-Tech in Horizontal Scroll Rails */}
+      <section className="border-t border-slate-200/80 bg-[#f3efe8]/65 py-20 backdrop-blur-xs sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
             <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
               <SectionHeader
                 eyebrow="Verified Capabilities"
-                title="Technical & Product Skills"
-                description="Every skill listed below is backed by direct evidence in my resume, BUGSage build, or Campus 2.0 case study."
+                title="Tech & Non-Tech Skills"
+                description="Organized cleanly into technical engineering capabilities and non-technical product/strategy skills—every item backed by resume or project evidence."
               />
               <Link
                 to="/skills"
-                className="inline-flex items-center gap-2 self-start rounded-xl border border-slate-700 bg-slate-900/80 px-4 py-2.5 text-xs font-semibold text-slate-200 transition-colors hover:border-cyan-400/50 hover:text-white"
+                className="inline-flex items-center gap-2 self-start rounded-full border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-800 transition-colors hover:border-blue-600 hover:text-blue-700"
               >
                 <span>Skills &amp; Tech Landscape Report</span>
-                <ArrowRight className="h-4 w-4 text-cyan-400" />
+                <ArrowRight className="h-4 w-4 text-blue-700" />
               </Link>
             </div>
           </ScrollReveal>
@@ -154,8 +172,8 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Experience, Education & Achievements */}
-      <section className="border-t border-slate-800/80 bg-[#060913] py-20 sm:py-28">
+      {/* Experience & Credentials in Horizontal Scroll Rails */}
+      <section className="border-t border-slate-200/80 bg-[#faf8f5]/55 py-20 backdrop-blur-xs sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
             <SectionHeader
@@ -165,102 +183,109 @@ export function HomePage() {
             />
           </ScrollReveal>
 
-          <div className="mt-12 grid gap-10 lg:grid-cols-12">
-            <div className="space-y-5 lg:col-span-7">
-              <p className="flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-cyan-400 uppercase">
-                <Briefcase className="h-4 w-4" />
-                <span>Experience &amp; Leadership</span>
-              </p>
-
+          <div className="mt-12">
+            <p className="mb-4 flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-blue-700 uppercase">
+              <Briefcase className="h-4 w-4" />
+              <span>Experience &amp; Leadership</span>
+            </p>
+            <HorizontalRail ariaLabel="Experience" hintText="Horizontal scroll · Experience timeline">
               {EXPERIENCES.map((exp) => (
-                <ScrollReveal key={exp.id}>
-                  <article className="glass-panel rounded-2xl p-6">
-                    <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
-                      <div>
-                        <Badge variant="violet">{exp.category}</Badge>
-                        <h3 className="mt-3 font-display text-xl font-bold text-white">{exp.role}</h3>
-                        <p className="text-sm font-medium text-cyan-300">{exp.organization}</p>
-                      </div>
-                      <span className="shrink-0 font-mono text-xs text-slate-400">{exp.period}</span>
+                <article
+                  key={exp.id}
+                  className="warm-card-elevated flex min-w-[20rem] max-w-[27rem] shrink-0 snap-start flex-col justify-between rounded-3xl p-6 sm:min-w-[25rem]"
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-2">
+                      <Badge variant="violet">{exp.category}</Badge>
+                      <span className="font-mono text-xs text-slate-500">{exp.period}</span>
                     </div>
+                    <h3 className="mt-4 font-display text-xl font-bold text-slate-950">{exp.role}</h3>
+                    <p className="text-sm font-semibold text-blue-700">{exp.organization}</p>
 
-                    <ul className="mt-4 space-y-2 text-sm text-slate-300">
+                    <ul className="mt-4 space-y-2 text-sm text-slate-700">
                       {exp.bullets.map((bullet, idx) => (
                         <li key={idx} className="flex items-start gap-2.5">
-                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" />
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" />
                           <span>{bullet}</span>
                         </li>
                       ))}
                     </ul>
-                  </article>
-                </ScrollReveal>
+                  </div>
+
+                  <div className="mt-5 flex flex-wrap gap-1.5 border-t border-slate-200/80 pt-4">
+                    {exp.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-md border border-slate-200 bg-white px-2.5 py-0.5 font-mono text-[11px] text-slate-600"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </article>
               ))}
-            </div>
+            </HorizontalRail>
+          </div>
 
-            <div className="space-y-6 lg:col-span-5">
-              <div>
-                <p className="flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-cyan-400 uppercase">
-                  <GraduationCap className="h-4 w-4" />
-                  <span>Education</span>
-                </p>
-
-                <div className="mt-4 space-y-4">
-                  {EDUCATION.map((edu) => (
-                    <div key={edu.id} className="glass-panel rounded-2xl p-5">
-                      <div className="flex items-start justify-between gap-2">
-                        <h3 className="font-display text-base font-bold text-white">{edu.institution}</h3>
-                        <span className="shrink-0 font-mono text-[11px] text-slate-400">{edu.period}</span>
-                      </div>
-                      <p className="mt-1 text-xs font-medium text-cyan-300">{edu.degree}</p>
-                      <ul className="mt-3 space-y-1 text-xs text-slate-300">
-                        {edu.details.map((d, i) => (
-                          <li key={i}>• {d}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
+          <div className="mt-14">
+            <p className="mb-4 flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-blue-700 uppercase">
+              <Trophy className="h-4 w-4" />
+              <span>Education, Certifications &amp; Awards</span>
+            </p>
+            <HorizontalRail ariaLabel="Credentials and Awards" hintText="Horizontal scroll · Education & awards">
+              {EDUCATION.map((edu) => (
+                <div
+                  key={edu.id}
+                  className="warm-card min-w-[19rem] max-w-[24rem] shrink-0 snap-start rounded-3xl p-6"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <GraduationCap className="h-5 w-5 text-blue-700" />
+                    <span className="font-mono text-[11px] text-slate-500">{edu.period}</span>
+                  </div>
+                  <h3 className="mt-3 font-display text-lg font-bold text-slate-950">
+                    {edu.institution}
+                  </h3>
+                  <p className="mt-1 text-xs font-semibold text-blue-700">{edu.degree}</p>
+                  <ul className="mt-3 space-y-1 text-xs text-slate-600">
+                    {edu.details.map((d, i) => (
+                      <li key={i}>• {d}</li>
+                    ))}
+                  </ul>
                 </div>
-              </div>
+              ))}
 
-              <div>
-                <p className="flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-cyan-400 uppercase">
-                  <Award className="h-4 w-4" />
-                  <span>Certifications</span>
-                </p>
-                <div className="mt-4 space-y-3">
-                  {CERTIFICATIONS.map((cert) => (
-                    <div key={cert.id} className="glass-panel rounded-2xl p-5">
-                      <h3 className="font-display text-base font-bold text-white">{cert.title}</h3>
-                      <p className="mt-0.5 font-mono text-xs text-cyan-300">{cert.issuer}</p>
-                      <p className="mt-2 text-xs text-slate-300">{cert.details}</p>
-                    </div>
-                  ))}
+              {CERTIFICATIONS.map((cert) => (
+                <div
+                  key={cert.id}
+                  className="warm-card min-w-[19rem] max-w-[23rem] shrink-0 snap-start rounded-3xl p-6"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <Award className="h-5 w-5 text-violet-700" />
+                    <Badge variant="violet">{cert.issuer}</Badge>
+                  </div>
+                  <h3 className="mt-3 font-display text-lg font-bold text-slate-950">{cert.title}</h3>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-600">{cert.details}</p>
                 </div>
-              </div>
+              ))}
 
-              <div>
-                <p className="flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-cyan-400 uppercase">
-                  <Trophy className="h-4 w-4" />
-                  <span>Achievements</span>
-                </p>
-                <div className="mt-4 space-y-3">
-                  {ACHIEVEMENTS.map((ach) => (
-                    <div key={ach.id} className="glass-panel rounded-2xl p-5">
-                      {ach.scale ? <Badge variant="amber">{ach.scale}</Badge> : null}
-                      <h3 className="mt-2 font-display text-base font-bold text-white">{ach.title}</h3>
-                      <p className="mt-0.5 font-mono text-xs text-cyan-300">{ach.organization}</p>
-                      <p className="mt-1.5 text-xs text-slate-300">{ach.summary}</p>
-                    </div>
-                  ))}
+              {ACHIEVEMENTS.map((ach) => (
+                <div
+                  key={ach.id}
+                  className="warm-card min-w-[19rem] max-w-[23rem] shrink-0 snap-start rounded-3xl p-6"
+                >
+                  {ach.scale ? <Badge variant="amber">{ach.scale}</Badge> : <Badge variant="cobalt">Leadership</Badge>}
+                  <h3 className="mt-3 font-display text-lg font-bold text-slate-950">{ach.title}</h3>
+                  <p className="mt-1 font-mono text-xs text-blue-700">{ach.organization}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-600">{ach.summary}</p>
                 </div>
-              </div>
-            </div>
+              ))}
+            </HorizontalRail>
           </div>
         </div>
       </section>
 
       {/* Contact */}
-      <section className="border-t border-slate-800/80 bg-[#080d1b] py-20 sm:py-28">
+      <section className="border-t border-slate-200/80 bg-[#f3efe8]/65 py-20 backdrop-blur-xs sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
             <SectionHeader

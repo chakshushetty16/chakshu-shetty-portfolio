@@ -5,7 +5,7 @@ import type {
   ExperienceItem,
   ProfileInfo,
   ProjectItem,
-  VerifiedSkillCategory,
+  SkillGroupDual,
 } from '../types/portfolio';
 
 export const PROFILE: ProfileInfo = {
@@ -191,71 +191,38 @@ export const ACHIEVEMENTS: AchievementItem[] = [
   },
 ];
 
-export const VERIFIED_SKILL_CATEGORIES: VerifiedSkillCategory[] = [
+/**
+ * Verified skills strictly organized into Tech vs. Non-Tech groups.
+ * No domain fragmentation and zero unverified claims.
+ */
+export const SKILL_GROUPS_DUAL: SkillGroupDual[] = [
   {
-    id: 'languages',
-    title: 'Programming Languages',
-    provenance: 'Verified in Resume & BUGSage',
+    id: 'tech',
+    title: 'Tech Skills',
+    subtitle: 'Verified programming languages, frameworks, AI/ML, databases, analytics & automation tools',
     skills: [
       { name: 'Python', evidence: 'Resume' },
       { name: 'JavaScript', evidence: 'Resume' },
-      { name: 'SQL', evidence: 'Resume' },
-    ],
-  },
-  {
-    id: 'frontend',
-    title: 'Frontend Development',
-    provenance: 'Verified in BUGSage Project',
-    skills: [
       { name: 'React', evidence: 'BUGSage Project' },
-      { name: 'JavaScript', evidence: 'Resume' },
-    ],
-  },
-  {
-    id: 'backend',
-    title: 'Backend & APIs',
-    provenance: 'Verified in Resume & BUGSage',
-    skills: [
       { name: 'Django', evidence: 'BUGSage Project' },
-      { name: 'REST APIs', evidence: 'Resume' },
-    ],
-  },
-  {
-    id: 'databases',
-    title: 'Databases',
-    provenance: 'Verified in Resume',
-    skills: [
-      { name: 'MySQL', evidence: 'Resume' },
       { name: 'SQL', evidence: 'Resume' },
-    ],
-  },
-  {
-    id: 'ai-ml',
-    title: 'AI & Machine Learning',
-    provenance: 'Verified in Resume & Degree Specialization',
-    skills: [
+      { name: 'MySQL', evidence: 'Resume' },
       { name: 'NLP', evidence: 'Resume' },
       { name: 'LLMs', evidence: 'Resume' },
       { name: 'AI/ML Fundamentals', evidence: 'Resume' },
-    ],
-  },
-  {
-    id: 'product-tools',
-    title: 'Analytics, Automation & PM Tools',
-    provenance: 'Verified in Resume & Case Study',
-    skills: [
-      { name: 'JIRA', evidence: 'Resume' },
-      { name: 'Excel', evidence: 'Resume' },
+      { name: 'REST APIs', evidence: 'Resume' },
       { name: 'Power BI', evidence: 'Resume' },
-      { name: 'Lovable', evidence: 'Resume' },
+      { name: 'Excel', evidence: 'Resume' },
+      { name: 'JIRA', evidence: 'Resume' },
       { name: 'n8n', evidence: 'Resume' },
       { name: 'Make.com', evidence: 'Resume' },
+      { name: 'Lovable', evidence: 'Resume' },
     ],
   },
   {
-    id: 'product-strategy',
-    title: 'Product Strategy & Leadership',
-    provenance: 'Verified in Resume & Campus 2.0 Case Study',
+    id: 'non-tech',
+    title: 'Non-Tech Skills',
+    subtitle: 'Verified product strategy, user research, growth marketing & leadership capabilities',
     skills: [
       { name: 'Product Strategy', evidence: 'Resume' },
       { name: 'User Research', evidence: 'Campus 2.0 Case Study' },
@@ -265,13 +232,5 @@ export const VERIFIED_SKILL_CATEGORIES: VerifiedSkillCategory[] = [
       { name: 'Strategic Outreach', evidence: 'Resume' },
       { name: 'Cross-functional Collaboration', evidence: 'Resume' },
     ],
-  },
-  {
-    id: 'cloud-devops-testing',
-    title: 'Cloud, DevOps, Testing & 3D WebGL',
-    provenance: 'Honest Disclosure',
-    skills: [],
-    emptyNote:
-      'No cloud infrastructure, container DevOps, automated testing frameworks, or 3D/WebGL engineering tools are claimed on the source resume or Campus 2.0 case study. See the Technology Landscape Roadmap below for recommended next-step skills.',
   },
 ];
