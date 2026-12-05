@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chakshu-shetty-portfolio.vercel.app/sitemap.xml

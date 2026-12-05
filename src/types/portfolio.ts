@@ -1,13 +1,7 @@
-export interface HighlightMetric {
-  value: string;
-  label: string;
-  context: string;
-}
-
 export interface ProfileInfo {
   name: string;
   initials: string;
-  title: string;
+  headline: string;
   tagline: string;
   location: string;
   email: string;
@@ -16,14 +10,18 @@ export interface ProfileInfo {
   github: string;
   githubHandle: string;
   resumePath: string;
-  availabilityLabel: string;
+  availability: string;
   summary: string;
-  aboutParagraphs: string[];
-  focusPillars: {
+  extendedBio: string[];
+  careerDirections: {
     title: string;
     description: string;
   }[];
-  metrics: HighlightMetric[];
+  highlights: {
+    value: string;
+    label: string;
+    source: string;
+  }[];
 }
 
 export interface ExperienceItem {
@@ -31,33 +29,29 @@ export interface ExperienceItem {
   role: string;
   organization: string;
   period: string;
-  type: string;
+  category: 'Internship' | 'Leadership' | 'Ambassador';
   location?: string;
   bullets: string[];
   tags: string[];
 }
 
-export type ProjectCategory = 'Product Strategy' | 'AI & Engineering';
+export type ProjectCategory = 'All' | 'Product Strategy' | 'AI & Full-Stack';
 
 export interface ProjectItem {
   id: string;
+  slug: string;
   title: string;
   subtitle: string;
-  category: ProjectCategory;
-  context?: string;
+  category: Exclude<ProjectCategory, 'All'>;
+  context: string;
   summary: string;
   technologies: string[];
   contributions: string[];
-  highlights?: string[];
+  metrics: string[];
+  routePath?: string;
   githubUrl?: string;
   liveUrl?: string;
-}
-
-export interface SkillGroup {
-  id: string;
-  category: string;
-  description: string;
-  items: string[];
+  repoStatusNote: string;
 }
 
 export interface EducationItem {
@@ -73,13 +67,24 @@ export interface CertificationItem {
   id: string;
   title: string;
   issuer: string;
-  focus: string;
+  details: string;
 }
 
 export interface AchievementItem {
   id: string;
   title: string;
   organization: string;
-  recognition: string;
   scale?: string;
+  summary: string;
+}
+
+export interface VerifiedSkillCategory {
+  id: string;
+  title: string;
+  provenance: string;
+  skills: {
+    name: string;
+    evidence: 'Resume' | 'BUGSage Project' | 'Campus 2.0 Case Study';
+  }[];
+  emptyNote?: string;
 }
