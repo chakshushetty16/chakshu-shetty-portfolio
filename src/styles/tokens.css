@@ -66,8 +66,9 @@
   box-shadow: 0 28px 56px -28px rgba(10, 16, 36, 0.45);
 }
 
-/* Subtle custom horizontal scrollbar */
+/* Subtle custom horizontal scrollbar (auto scroll-behavior prevents rAF conflict) */
 .h-scroll-rail {
+  scroll-behavior: auto;
   scrollbar-width: thin;
   scrollbar-color: rgba(37, 99, 235, 0.35) transparent;
 }

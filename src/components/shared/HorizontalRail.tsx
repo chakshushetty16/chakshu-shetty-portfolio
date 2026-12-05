@@ -1,52 +1,206 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { type ReactNode, useRef } from 'react';
+import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
+import { useTabVisibility } from '../../hooks/useTabVisibility';
 
 interface HorizontalRailProps {
   children: ReactNode;
   ariaLabel: string;
   hintText?: string;
   className?: string;
+  /** Pixels per second for gentle automatic horizontal scroll */
+  speed?: number;
 }
 
 export function HorizontalRail({
   children,
   ariaLabel,
-  hintText = 'Scroll or drag horizontally',
+  hintText = 'Auto-scrolling · Hover or click to pause',
   className = '',
+  speed = 42,
 }: HorizontalRailProps) {
   const railRef = useRef<HTMLDivElement>(null);
+  const floatPosRef = useRef<number>(0);
+  const directionRef = useRef<1 | -1>(1);
+  const edgeDwellUntilRef = useRef<number>(0);
+  const cooldownUntilRef = useRef<number>(0);
+  const isInteractingRef = useRef<boolean>(false);
+
+  const reducedMotion = usePrefersReducedMotion();
+  const tabVisible = useTabVisibility();
+
+  const [userPaused, setUserPaused] = useState<boolean>(false);
+  const [hoverPaused, setHoverPaused] = useState<boolean>(false);
+  const [canScroll, setCanScroll] = useState<boolean>(false);
+
+  // Detect whether content actually overflows horizontally
+  useEffect(() => {
+    const el = railRef.current;
+    if (!el) return;
+
+    const updateOverflow = () => {
+      setCanScroll(el.scrollWidth > el.clientWidth + 4);
+    };
+
+    updateOverflow();
+
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', updateOverflow);
+      return () => window.removeEventListener('resize', updateOverflow);
+    }
+
+    const observer = new ResizeObserver(updateOverflow);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [children]);
+
+  // Smooth rAF bidirectional auto-scroll with full pause/resume & sync guards
+  useEffect(() => {
+    const el = railRef.current;
+    if (!el || !canScroll || reducedMotion || !tabVisible || userPaused || hoverPaused) {
+      return;
+    }
+
+    let rafId = 0;
+    let lastTimestamp: number | null = null;
+    floatPosRef.current = el.scrollLeft;
+
+    const tick = (now: number) => {
+      if (lastTimestamp === null) {
+        lastTimestamp = now;
+        rafId = window.requestAnimationFrame(tick);
+        return;
+      }
+
+      // Clamp delta time so tab switches or frame hiccups never cause jumps
+      const dt = Math.min(0.05, (now - lastTimestamp) / 1000);
+      lastTimestamp = now;
+
+      if (isInteractingRef.current || now < cooldownUntilRef.current || now < edgeDwellUntilRef.current) {
+        floatPosRef.current = el.scrollLeft;
+        rafId = window.requestAnimationFrame(tick);
+        return;
+      }
+
+      const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+      if (maxScroll <= 2) {
+        rafId = window.requestAnimationFrame(tick);
+        return;
+      }
+
+      // Sync if external scroll occurred (e.g. scrollbar drag)
+      if (Math.abs(el.scrollLeft - floatPosRef.current) > 3) {
+        floatPosRef.current = el.scrollLeft;
+      }
+
+      floatPosRef.current += directionRef.current * speed * dt;
+
+      if (floatPosRef.current >= maxScroll) {
+        floatPosRef.current = maxScroll;
+        directionRef.current = -1;
+        edgeDwellUntilRef.current = now + 1300;
+      } else if (floatPosRef.current <= 0) {
+        floatPosRef.current = 0;
+        directionRef.current = 1;
+        edgeDwellUntilRef.current = now + 1300;
+      }
+
+      el.scrollLeft = floatPosRef.current;
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [canScroll, reducedMotion, tabVisible, userPaused, hoverPaused, speed]);
+
+  const pauseTemporarily = (ms: number) => {
+    cooldownUntilRef.current = performance.now() + ms;
+    if (railRef.current) {
+      floatPosRef.current = railRef.current.scrollLeft;
+    }
+  };
 
   const scrollByAmount = (direction: -1 | 1) => {
     const el = railRef.current;
     if (!el) return;
-    const step = Math.max(280, Math.round(el.clientWidth * 0.68));
+    pauseTemporarily(2800);
+    directionRef.current = direction;
+    const step = Math.max(280, Math.round(el.clientWidth * 0.65));
     el.scrollBy({ left: direction * step, behavior: 'smooth' });
   };
 
+  const isAutoActive = canScroll && !reducedMotion && !userPaused && !hoverPaused;
+
   return (
-    <div className={className}>
-      <div className="mb-4 flex items-center justify-between gap-4">
+    <div
+      className={className}
+      onPointerEnter={(e) => {
+        if (e.pointerType !== 'touch') {
+          setHoverPaused(true);
+        }
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType !== 'touch') {
+          setHoverPaused(false);
+          isInteractingRef.current = false;
+          pauseTemporarily(600);
+        }
+      }}
+      onClickCapture={() => {
+        pauseTemporarily(2800);
+      }}
+      onFocusCapture={() => setHoverPaused(true)}
+      onBlurCapture={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+          setHoverPaused(false);
+          pauseTemporarily(800);
+        }
+      }}
+    >
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <span className="font-mono text-[11px] font-medium tracking-wider text-slate-500 uppercase">
-          {hintText}
+          {canScroll
+            ? isAutoActive
+              ? hintText
+              : userPaused
+                ? 'Auto-scroll paused · Click play to resume'
+                : 'Paused while interacting'
+            : 'All items visible'}
         </span>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => scrollByAmount(-1)}
-            aria-label={`Scroll ${ariaLabel} left`}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-300/80 bg-white/85 text-slate-700 shadow-xs transition-colors hover:border-blue-600 hover:text-blue-700"
-          >
-            <ChevronLeft className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => scrollByAmount(1)}
-            aria-label={`Scroll ${ariaLabel} right`}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-300/80 bg-white/85 text-slate-700 shadow-xs transition-colors hover:border-blue-600 hover:text-blue-700"
-          >
-            <ChevronRight className="h-4 w-4" />
-          </button>
-        </div>
+
+        {canScroll ? (
+          <div className="flex items-center gap-2">
+            {!reducedMotion ? (
+              <button
+                type="button"
+                onClick={() => setUserPaused((prev) => !prev)}
+                aria-pressed={userPaused}
+                aria-label={userPaused ? `Resume ${ariaLabel} auto-scroll` : `Pause ${ariaLabel} auto-scroll`}
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-300/80 bg-white/90 px-3 font-mono text-[11px] font-semibold text-slate-700 shadow-xs transition-colors hover:border-blue-600 hover:text-blue-700"
+              >
+                {userPaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
+                <span>{userPaused ? 'Play' : 'Pause'}</span>
+              </button>
+            ) : null}
+
+            <button
+              type="button"
+              onClick={() => scrollByAmount(-1)}
+              aria-label={`Scroll ${ariaLabel} left`}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-300/80 bg-white/90 text-slate-700 shadow-xs transition-colors hover:border-blue-600 hover:text-blue-700"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollByAmount(1)}
+              aria-label={`Scroll ${ariaLabel} right`}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-300/80 bg-white/90 text-slate-700 shadow-xs transition-colors hover:border-blue-600 hover:text-blue-700"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+        ) : null}
       </div>
 
       <div
@@ -54,7 +208,26 @@ export function HorizontalRail({
         role="region"
         aria-label={ariaLabel}
         tabIndex={0}
-        className="h-scroll-rail flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+        onPointerDown={() => {
+          isInteractingRef.current = true;
+          pauseTemporarily(3000);
+        }}
+        onPointerUp={() => {
+          isInteractingRef.current = false;
+          pauseTemporarily(2500);
+        }}
+        onTouchStart={() => {
+          isInteractingRef.current = true;
+          pauseTemporarily(3500);
+        }}
+        onTouchEnd={() => {
+          isInteractingRef.current = false;
+          pauseTemporarily(2500);
+        }}
+        onWheel={() => {
+          pauseTemporarily(2400);
+        }}
+        className="h-scroll-rail flex gap-5 overflow-x-auto pb-4 outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
       >
         {children}
       </div>
