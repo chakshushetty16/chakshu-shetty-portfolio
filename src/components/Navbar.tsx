@@ -1,12 +1,6 @@
-import { Download, Moon, Sun } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
-interface NavbarProps {
-  theme: 'dark' | 'light';
-  onToggleTheme: () => void;
-}
-
-export function Navbar({ theme, onToggleTheme }: NavbarProps) {
+export function Navbar() {
   return (
     <header className="nav">
       <div className="wrap nav__in">
@@ -16,30 +10,19 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
 
         <nav aria-label="Primary">
           <ul>
-            <li className="nav__hide-sm">
+            <li>
               <a href="#work">Work</a>
             </li>
-            <li className="nav__hide-sm">
+            <li>
               <a href="#experience">Experience</a>
             </li>
-            <li className="nav__hide-sm">
+            <li>
               <a href="#skills">Skills</a>
             </li>
-            <li className="nav__hide-sm">
+            <li>
               <a href={PROFILE.resumePath} download="Chakshu_Shetty_Resume.pdf">
-                <Download size={14} style={{ marginInlineEnd: '.35rem' }} aria-hidden="true" />
                 Resume
               </a>
-            </li>
-            <li>
-              <button
-                type="button"
-                onClick={onToggleTheme}
-                aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-                className="btn btn--icon"
-              >
-                {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
-              </button>
             </li>
             <li>
               <a className="btn btn--fill" href="#contact">
