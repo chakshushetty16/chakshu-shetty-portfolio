@@ -49,21 +49,12 @@ export function SkillsMatrix() {
         </button>
       </div>
 
-      <div
-        className={`mt-6 grid gap-5 ${
-          filter === 'all' ? 'lg:grid-cols-12' : 'grid-cols-1'
-        }`}
-      >
+      <div className="mt-6 space-y-6">
         {activeGroups.map((group) => {
           const isTech = group.id === 'tech';
-          const colSpanClass =
-            filter === 'all' ? (isTech ? 'lg:col-span-7' : 'lg:col-span-5') : '';
 
           return (
-            <div
-              key={group.id}
-              className={`warm-card-elevated rounded-3xl p-5 sm:p-6 ${colSpanClass}`}
-            >
+            <div key={group.id} className="warm-card-elevated rounded-3xl p-5 sm:p-6">
               <div className="flex items-center gap-2.5">
                 <div
                   className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
@@ -83,8 +74,10 @@ export function SkillsMatrix() {
               <div className="mt-4">
                 <HorizontalRail
                   ariaLabel={group.title}
-                  hintText={`Horizontal scroll · ${group.title}`}
+                  hintText={`Circular scroll · ${group.title}`}
                   speed={95}
+                  circular
+                  alwaysCircular
                 >
                   {group.skills.map((skill) => (
                     <div

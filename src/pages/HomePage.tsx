@@ -188,7 +188,7 @@ export function HomePage() {
               <Briefcase className="h-4 w-4" />
               <span>Experience &amp; Leadership</span>
             </p>
-            <HorizontalRail ariaLabel="Experience" hintText="Horizontal scroll · Experience timeline" speed={85}>
+            <HorizontalRail ariaLabel="Experience" hintText="Circular scroll · Experience timeline" speed={85} alwaysCircular>
               {EXPERIENCES.map((exp) => (
                 <article
                   key={exp.id}
@@ -232,7 +232,7 @@ export function HomePage() {
               <Trophy className="h-4 w-4" />
               <span>Education, Certifications &amp; Awards</span>
             </p>
-            <HorizontalRail ariaLabel="Credentials and Awards" hintText="Horizontal scroll · Education & awards" speed={85}>
+            <HorizontalRail ariaLabel="Credentials and Awards" hintText="Circular scroll · Education & awards" speed={85} alwaysCircular>
               {EDUCATION.map((edu) => (
                 <div
                   key={edu.id}

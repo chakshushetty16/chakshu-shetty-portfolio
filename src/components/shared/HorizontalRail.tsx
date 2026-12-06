@@ -8,8 +8,12 @@ interface HorizontalRailProps {
   ariaLabel: string;
   hintText?: string;
   className?: string;
-  /** Pixels per second for gentle automatic horizontal scroll */
+  /** Pixels per second for smooth automatic horizontal scroll */
   speed?: number;
+  /** Seamlessly loop forward in a circular marquee (default true) */
+  circular?: boolean;
+  /** Duplicate track items even if a single pass fits inside the viewport */
+  alwaysCircular?: boolean;
 }
 
 export function HorizontalRail({
@@ -18,8 +22,12 @@ export function HorizontalRail({
   hintText = 'Auto-scrolling · Hover or click to pause',
   className = '',
   speed = 42,
+  circular = true,
+  alwaysCircular = false,
 }: HorizontalRailProps) {
   const railRef = useRef<HTMLDivElement>(null);
+  const firstGroupRef = useRef<HTMLDivElement>(null);
+  const loopWidthRef = useRef<number>(0);
   const floatPosRef = useRef<number>(0);
   const directionRef = useRef<1 | -1>(1);
   const edgeDwellUntilRef = useRef<number>(0);
@@ -32,29 +40,51 @@ export function HorizontalRail({
   const [userPaused, setUserPaused] = useState<boolean>(false);
   const [hoverPaused, setHoverPaused] = useState<boolean>(false);
   const [canScroll, setCanScroll] = useState<boolean>(false);
+  const [copyCount, setCopyCount] = useState<number>(1);
 
-  // Detect whether content actually overflows horizontally
+  // Measure first group width & viewport width to decide overflow and circular copies
   useEffect(() => {
     const el = railRef.current;
-    if (!el) return;
+    const groupEl = firstGroupRef.current;
+    if (!el || !groupEl) return;
 
-    const updateOverflow = () => {
-      setCanScroll(el.scrollWidth > el.clientWidth + 4);
+    const updateLayout = () => {
+      const groupWidth = groupEl.getBoundingClientRect().width;
+      const viewWidth = el.clientWidth;
+      loopWidthRef.current = groupWidth;
+
+      if (groupWidth <= 0 || viewWidth <= 0) {
+        setCopyCount(1);
+        setCanScroll(false);
+        return;
+      }
+
+      const overflowsNaturally = groupWidth > viewWidth + 4;
+
+      if (circular && (overflowsNaturally || alwaysCircular)) {
+        const neededCopies = Math.max(2, Math.ceil(viewWidth / groupWidth) + 1);
+        setCopyCount(neededCopies);
+        setCanScroll(true);
+      } else {
+        setCopyCount(1);
+        setCanScroll(overflowsNaturally);
+      }
     };
 
-    updateOverflow();
+    updateLayout();
 
     if (typeof ResizeObserver === 'undefined') {
-      window.addEventListener('resize', updateOverflow);
-      return () => window.removeEventListener('resize', updateOverflow);
+      window.addEventListener('resize', updateLayout);
+      return () => window.removeEventListener('resize', updateLayout);
     }
 
-    const observer = new ResizeObserver(updateOverflow);
+    const observer = new ResizeObserver(updateLayout);
     observer.observe(el);
+    observer.observe(groupEl);
     return () => observer.disconnect();
-  }, [children]);
+  }, [children, circular, alwaysCircular]);
 
-  // Smooth rAF bidirectional auto-scroll with full pause/resume & sync guards
+  // Smooth rAF auto-scroll (seamless circular loop when circular is enabled)
   useEffect(() => {
     const el = railRef.current;
     if (!el || !canScroll || reducedMotion || !tabVisible || userPaused || hoverPaused) {
@@ -93,25 +123,37 @@ export function HorizontalRail({
         floatPosRef.current = el.scrollLeft;
       }
 
-      floatPosRef.current += directionRef.current * speed * dt;
+      const loopWidth = loopWidthRef.current;
+      const canWrapCircularly = circular && copyCount >= 2 && loopWidth > 0 && maxScroll >= loopWidth - 2;
 
-      if (floatPosRef.current >= maxScroll) {
-        floatPosRef.current = maxScroll;
-        directionRef.current = -1;
-        edgeDwellUntilRef.current = now + 1300;
-      } else if (floatPosRef.current <= 0) {
-        floatPosRef.current = 0;
-        directionRef.current = 1;
-        edgeDwellUntilRef.current = now + 1300;
+      if (canWrapCircularly) {
+        floatPosRef.current += speed * dt;
+        if (floatPosRef.current >= loopWidth) {
+          floatPosRef.current -= loopWidth;
+        }
+        el.scrollLeft = floatPosRef.current;
+      } else {
+        floatPosRef.current += directionRef.current * speed * dt;
+
+        if (floatPosRef.current >= maxScroll) {
+          floatPosRef.current = maxScroll;
+          directionRef.current = -1;
+          edgeDwellUntilRef.current = now + 1300;
+        } else if (floatPosRef.current <= 0) {
+          floatPosRef.current = 0;
+          directionRef.current = 1;
+          edgeDwellUntilRef.current = now + 1300;
+        }
+
+        el.scrollLeft = floatPosRef.current;
       }
 
-      el.scrollLeft = floatPosRef.current;
       rafId = window.requestAnimationFrame(tick);
     };
 
     rafId = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(rafId);
-  }, [canScroll, reducedMotion, tabVisible, userPaused, hoverPaused, speed]);
+  }, [canScroll, reducedMotion, tabVisible, userPaused, hoverPaused, speed, circular, copyCount]);
 
   const pauseTemporarily = (ms: number) => {
     cooldownUntilRef.current = performance.now() + ms;
@@ -124,9 +166,25 @@ export function HorizontalRail({
     const el = railRef.current;
     if (!el) return;
     pauseTemporarily(2800);
+
+    const loopWidth = loopWidthRef.current;
+    const rawStep = Math.max(280, Math.round(el.clientWidth * 0.65));
+    const canWrapCircularly = circular && copyCount >= 2 && loopWidth > 0;
+
+    if (canWrapCircularly) {
+      const step = Math.min(rawStep, Math.max(120, Math.floor(loopWidth * 0.85)));
+      if (direction === -1 && el.scrollLeft < step) {
+        el.scrollLeft += loopWidth;
+      } else if (direction === 1 && el.scrollLeft >= loopWidth) {
+        el.scrollLeft -= loopWidth;
+      }
+      floatPosRef.current = el.scrollLeft;
+      el.scrollBy({ left: direction * step, behavior: 'smooth' });
+      return;
+    }
+
     directionRef.current = direction;
-    const step = Math.max(280, Math.round(el.clientWidth * 0.65));
-    el.scrollBy({ left: direction * step, behavior: 'smooth' });
+    el.scrollBy({ left: direction * rawStep, behavior: 'smooth' });
   };
 
   const isAutoActive = canScroll && !reducedMotion && !userPaused && !hoverPaused;
@@ -227,9 +285,16 @@ export function HorizontalRail({
         onWheel={() => {
           pauseTemporarily(2400);
         }}
-        className="h-scroll-rail flex gap-5 overflow-x-auto pb-4 outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+        className="h-scroll-rail flex overflow-x-auto pb-4 outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
       >
-        {children}
+        <div ref={firstGroupRef} className="flex shrink-0 gap-5 pr-5">
+          {children}
+        </div>
+        {Array.from({ length: Math.max(0, copyCount - 1) }).map((_, copyIndex) => (
+          <div key={copyIndex} aria-hidden="true" className="flex shrink-0 gap-5 pr-5">
+            {children}
+          </div>
+        ))}
       </div>
     </div>
   );
