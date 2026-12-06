@@ -21,6 +21,7 @@ export interface ProfileInfo {
     value: string;
     label: string;
     source: string;
+    featured?: boolean;
   }[];
 }
 

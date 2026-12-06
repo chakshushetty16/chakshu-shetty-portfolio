@@ -131,7 +131,7 @@ export function HeroSection() {
                     CSE (AI &amp; ML) · IIIT Nagpur
                   </p>
                   <p className="mt-1 text-xs text-slate-500">
-                    Elected Secretary, Training &amp; Placement Affairs
+                    Secretary, Training &amp; Placement Affair (Elected)
                   </p>
                 </div>
               </div>
@@ -140,13 +140,24 @@ export function HeroSection() {
                 {PROFILE.highlights.map((item) => (
                   <div
                     key={item.label}
-                    className="rounded-2xl border border-slate-200/90 bg-white/95 p-3.5 shadow-2xs"
+                    className={`rounded-2xl border p-3.5 shadow-2xs ${
+                      item.featured
+                        ? 'col-span-2 border-blue-200 bg-gradient-to-br from-blue-50/85 via-white to-white'
+                        : 'border-slate-200/90 bg-white/95'
+                    }`}
                   >
-                    <p className="font-display text-xl font-extrabold text-blue-700 sm:text-2xl">
-                      {item.value}
-                    </p>
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="font-display text-xl font-extrabold text-blue-700 sm:text-2xl">
+                        {item.value}
+                      </p>
+                      {item.featured ? (
+                        <span className="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-blue-700 uppercase">
+                          Internship
+                        </span>
+                      ) : null}
+                    </div>
                     <p className="mt-1 text-xs font-semibold text-slate-900">{item.label}</p>
-                    <p className="mt-0.5 text-[11px] text-slate-500">{item.source}</p>
+                    <p className="mt-0.5 text-[11px] leading-snug text-slate-500">{item.source}</p>
                   </div>
                 ))}
               </div>

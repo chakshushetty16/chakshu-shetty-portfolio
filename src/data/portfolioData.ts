@@ -25,7 +25,7 @@ export const PROFILE: ProfileInfo = {
     'Computer Science undergraduate specializing in Artificial Intelligence and Machine Learning at IIIT Nagpur, bridging user research, product strategy, growth marketing, and AI-driven product builds.',
   extendedBio: [
     'I am pursuing a B.Tech in Computer Science and Engineering (Specialization: AI & Machine Learning) at the Indian Institute of Information Technology (IIIT), Nagpur (Aug 2024 – Jul 2028). My work focuses on identifying real user pain points, translating qualitative and quantitative insights into prioritized product scopes, and collaborating across engineering and marketing to drive measurable adoption.',
-    'Across internships, campus leadership, and national competitions, I have transitioned cold outreach workflows to AI-automated pipelines at 3D Graphy, organized 25+ coding contests generating 3,000+ participations as a HackerRank Campus Ambassador, led marketing for E-Summit 2026 attracting 3,500+ attendees across India, and earned national podium finishes in AI hackathons and product case competitions.',
+    'Across internships, campus leadership, and national competitions, I have transitioned cold outreach workflows to AI-automated pipelines as a Marketing and Strategy Intern at 3D Graphy, conducted 25+ campus coding contests generating 3,000+ total participations as a HackerRank Campus Ambassador, led marketing for E-Summit 2026 reaching 3,500+ participants across India, and earned national podium finishes in AI hackathons and product case competitions.',
   ],
   careerDirections: [
     {
@@ -45,10 +45,32 @@ export const PROFILE: ProfileInfo = {
     },
   ],
   highlights: [
-    { value: '3,500+', label: 'E-Summit 2026 Attendees', source: 'IIIT Nagpur Marketing Lead' },
-    { value: '3,000+', label: 'Contest Participations', source: '25+ HackerRank Campus Contests' },
-    { value: '2nd / 70', label: 'Agentica 2.0 Hackathon', source: '60-Hour Hackathon, IIIT Sri City' },
-    { value: '3rd / 500+', label: 'Product Verse 2026', source: 'PRODCON, MANIT Bhopal' },
+    {
+      value: '3D Graphy',
+      label: 'Marketing and Strategy Intern',
+      source: 'AI-Automated Outreach & Lead Qualification · Aug – Oct 2026',
+      featured: true,
+    },
+    {
+      value: '3,500+',
+      label: 'E-Summit 2026 Participants',
+      source: 'Marketing Lead · IIIT Nagpur',
+    },
+    {
+      value: '3,000+',
+      label: 'Campus Contest Participations',
+      source: '25+ Contests · HackerRank Campus Ambassador',
+    },
+    {
+      value: '2nd · 9th',
+      label: 'Agentica 2.0 Hackathon',
+      source: '2nd in Problem Statement · 9th Overall (1,500+ Participants, 75 Finalists)',
+    },
+    {
+      value: '3rd / 500+',
+      label: 'Product Verse 2026',
+      source: 'PRODCON, MANIT Bhopal',
+    },
   ],
 };
 
@@ -100,7 +122,7 @@ export const PROJECTS: ProjectItem[] = [
 export const EXPERIENCES: ExperienceItem[] = [
   {
     id: '3d-graphy',
-    role: 'Marketing and Strategist Intern',
+    role: 'Marketing and Strategy Intern',
     organization: '3D Graphy',
     period: 'Aug 2026 – Oct 2026',
     category: 'Internship',
@@ -119,9 +141,9 @@ export const EXPERIENCES: ExperienceItem[] = [
     category: 'Ambassador',
     bullets: [
       'Conducted campus research to identify students’ coding interests, learning needs, and engagement gaps, leveraging insights to drive HackerRank awareness and platform adoption.',
-      'Organized 25+ student-centric coding contests tailored to identified requirements, generating 3,000+ cumulative participations.',
+      'Conducted 25+ campus coding contests tailored to identified student requirements, generating 3,000+ total participations within the campus.',
     ],
-    tags: ['Campus Research', 'Program Management', '25+ Contests', '3,000+ Participations'],
+    tags: ['Campus Research', 'Program Management', '25+ Campus Contests', '3,000+ Participations'],
   },
   {
     id: 'e-summit-2026',
@@ -132,9 +154,9 @@ export const EXPERIENCES: ExperienceItem[] = [
     location: 'Nagpur, India',
     bullets: [
       'Led the marketing team, driving multi-channel promotional campaigns, strategic outreach, and partnerships to maximize event reach and engagement.',
-      'Contributed to attracting 3,500+ attendees from across India, driving nationwide event visibility and participation.',
+      'Led marketing efforts that engaged 3,500+ participants from across India, driving nationwide event visibility and participation.',
     ],
-    tags: ['Multi-channel Campaigns', 'Strategic Partnerships', '3,500+ Attendees', 'Team Leadership'],
+    tags: ['Multi-channel Campaigns', 'Strategic Partnerships', '3,500+ Participants', 'Team Leadership'],
   },
 ];
 
@@ -147,7 +169,7 @@ export const EDUCATION: EducationItem[] = [
     location: 'Nagpur, India',
     details: [
       'Core focus in Computer Science, Artificial Intelligence, and Machine Learning.',
-      'Elected Secretary, Training and Placement Affairs, IIIT Nagpur.',
+      'Secretary, Training & Placement Affair (Elected), IIIT Nagpur.',
     ],
   },
   {
@@ -171,10 +193,11 @@ export const CERTIFICATIONS: CertificationItem[] = [
 export const ACHIEVEMENTS: AchievementItem[] = [
   {
     id: 'agentica-2',
-    title: '2nd Place – Agentica 2.0, 60-Hour Hackathon',
-    organization: 'IIIT Sri City',
-    scale: 'Among 70 Finalists',
-    summary: 'Secured runner-up position in a 60-hour intensive hackathon.',
+    title: '2nd in Problem Statement · 9th Overall – Agentica 2.0',
+    organization: 'IIIT Sri City · 60-Hour Hackathon',
+    scale: '1,500+ Participants · 75 Finalists',
+    summary:
+      'Placed 2nd in the problem statement track and 9th overall out of 1,500+ participants and 75 finalists.',
   },
   {
     id: 'product-verse-2026',
@@ -185,7 +208,7 @@ export const ACHIEVEMENTS: AchievementItem[] = [
   },
   {
     id: 'tnp-sec',
-    title: '(Elected) Secretary, Training and Placement Affairs',
+    title: 'Secretary, Training & Placement Affair (Elected)',
     organization: 'IIIT Nagpur',
     summary: 'Elected student representative supporting campus placement operations and external outreach.',
   },
