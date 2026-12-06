@@ -146,7 +146,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Skills: Strictly Tech vs. Non-Tech in Single-View Matrix */}
+      {/* Skills: Strictly Tech vs. Non-Tech in Compact Horizontal Scroll Rails */}
       <section className="border-t border-slate-200/80 bg-[#f3efe8]/65 py-20 backdrop-blur-xs sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
@@ -188,7 +188,7 @@ export function HomePage() {
               <Briefcase className="h-4 w-4" />
               <span>Experience &amp; Leadership</span>
             </p>
-            <HorizontalRail ariaLabel="Experience" hintText="Horizontal scroll · Experience timeline">
+            <HorizontalRail ariaLabel="Experience" hintText="Horizontal scroll · Experience timeline" speed={85}>
               {EXPERIENCES.map((exp) => (
                 <article
                   key={exp.id}
@@ -232,7 +232,7 @@ export function HomePage() {
               <Trophy className="h-4 w-4" />
               <span>Education, Certifications &amp; Awards</span>
             </p>
-            <HorizontalRail ariaLabel="Credentials and Awards" hintText="Horizontal scroll · Education & awards">
+            <HorizontalRail ariaLabel="Credentials and Awards" hintText="Horizontal scroll · Education & awards" speed={85}>
               {EDUCATION.map((edu) => (
                 <div
                   key={edu.id}

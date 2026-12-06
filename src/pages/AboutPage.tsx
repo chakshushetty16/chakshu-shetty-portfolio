@@ -91,7 +91,7 @@ export function AboutPage() {
           <SectionHeader eyebrow="Credentials" title="Education, Experience & Recognition" />
 
           <div className="mt-8">
-            <HorizontalRail ariaLabel="Academic & Recognition History" hintText="Horizontal scroll · Credentials">
+            <HorizontalRail ariaLabel="Academic & Recognition History" hintText="Horizontal scroll · Credentials" speed={85}>
               {EDUCATION.map((edu) => (
                 <div
                   key={edu.id}
