@@ -146,7 +146,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Skills: Strictly Tech vs. Non-Tech in Horizontal Scroll Rails */}
+      {/* Skills: Strictly Tech vs. Non-Tech in Single-View Matrix */}
       <section className="border-t border-slate-200/80 bg-[#f3efe8]/65 py-20 backdrop-blur-xs sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <ScrollReveal>

@@ -13,7 +13,7 @@ export function SkillsPage() {
         <SectionHeader
           eyebrow="Verified Skills"
           title="Tech & Non-Tech Capabilities"
-          description="Organized cleanly into Tech Skills and Non-Tech Skills in horizontal scroll rails. Every listed item is verified in Chakshu_Shetty.pdf, BUGSage, or Campus 2.0."
+          description="Organized cleanly into Tech Skills and Non-Tech Skills in a single-view matrix. Every listed item is verified in Chakshu_Shetty.pdf, BUGSage, or Campus 2.0."
         />
 
         <div className="mt-10">

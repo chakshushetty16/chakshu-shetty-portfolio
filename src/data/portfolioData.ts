@@ -11,7 +11,7 @@ import type {
 export const PROFILE: ProfileInfo = {
   name: 'Chakshu Shetty',
   initials: 'CS',
-  headline: 'AI & ML Engineer · Aspiring Product Manager',
+  headline: 'Product Management · Forward Deployed Engineer',
   tagline: 'Aspiring Product Manager | Marketing | Strategy | AI-Driven Products',
   location: 'Nagpur, Maharashtra, India',
   email: 'chakshu.shetty16@gmail.com',
